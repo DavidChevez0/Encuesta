@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Encuesta con estrellas</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#0f172a;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.card{
+  background:#111827;
+  padding:30px;
+  border-radius:15px;
+  width:320px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+h2{
+  margin-bottom:15px;
+  text-align:center;
+}
+
+.stars{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  font-size:35px;
+  cursor:pointer;
+}
+
+.star{
+  color:#374151;
+  transition:0.2s;
+}
+
+.star.active{
+  color:#fbbf24;
+}
+
+textarea{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  resize:none;
+}
+
+button{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#3b82f6;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#2563eb;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Califica el servicio</h2>
+
+  <div class="stars" id="stars">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+
+  <textarea id="comentario" placeholder="Comentario opcional..."></textarea>
+
+  <button onclick="enviar()">Enviar encuesta</button>
+</div>
+
+<script>
+let rating = 0;
+const stars = document.querySelectorAll(".star");
+
+stars.forEach(star=>{
+  star.addEventListener("click", ()=>{
+    rating = star.dataset.value;
+    updateStars();
+  });
+});
+
+function updateStars(){
+  stars.forEach(star=>{
+    star.classList.toggle("active", star.dataset.value <= rating);
+  });
+}
+
+function enviar(){
+  if(rating == 0){
+    alert("Selecciona una calificación");
+    return;
+  }
+
+  const comentario = document.getElementById("comentario").value;
+
+  // 🔴 REEMPLAZA ESTO CON TU GOOGLE FORM
+  const url = "https://docs.google.com/forms/d/e/FORM_ID/formResponse";
+
+  const formData = new FormData();
+  
+  // 🔴 REEMPLAZA entry IDs:
+  formData.append("entry.1111111111", rating);
+  formData.append("entry.2222222222", comentario);
+
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    body: formData
+  });
+
+  alert("Encuesta enviada ✔");
+}
+</script>
+
+</body>
+</html>
